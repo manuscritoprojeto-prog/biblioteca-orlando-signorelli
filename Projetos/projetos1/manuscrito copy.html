@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manuscrito - Acervo Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7d0c0c;
+            --primary-dark: #4d0404;
+            --accent: #f8efcb;
+            --text: #2C1810;
+            --gray: #7a7a7a;
+            --white: #fffffa;
+            --info-bg: #f9f9f9;
+            --shadow: 0 4px 12px rgb(79, 5, 5);
+            --border-radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: var(--white); 
+            color: var(--text); 
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--primary);
+            color: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            height: 64px;
+        }
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+        .logo i { 
+            color: var(--accent); 
+            font-size: 1.8rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+            align-items: center;
+        }
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        nav a:hover, nav a.active { 
+            background: rgba(255,255,255,0.15); 
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--white);
+        }
+        .user-section i { color: var(--accent); }
+        .role { 
+            font-size: 0.8rem; 
+            opacity: 0.9;
+        }
+
+        /* ===== MAIN ===== */
+        main {
+            margin-top: 64px;
+            flex: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+        }
+        .page.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== PÁGINA INÍCIO ===== */
+        .hero {
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 180px 40px 120px;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 32px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .search-box input {
+            flex: 1;
+            padding: 16px 24px;
+            border: none;
+            background: transparent;
+            color: var(--white);
+            font-size: 1rem;
+        }
+        .search-box input::placeholder { 
+            color: rgba(255,255,255,0.7); 
+        }
+        .search-box button {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 16px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 80px;
+        }
+        .search-box button:hover { background: #f5f3ee; }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            background: var(--white);
+            color: var(--primary);
+            padding: 30px 24px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            min-width: 160px;
+            border: 3px solid transparent;
+            transition: var(--transition);
+        }
+        .stat-card:hover { transform: translateY(-4px); }
+        .stat-card:nth-child(1) { border-color: var(--primary); }
+        .stat-card:nth-child(2) { border-color: var(--accent); }
+        .stat-card:nth-child(3) { border-color: #036d03; }
+        .stat-card i { 
+            font-size: 2.8rem; 
+            margin-bottom: 12px;
+            display: block;
+        }
+        .stat-card h3 { 
+            font-size: 2.2rem; 
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .stat-card p { 
+            font-size: 0.95rem; 
+            opacity: 0.8;
+        }
+
+        .recent-books h2 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .book-card {
+            background: var(--primary);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .book-card:hover { 
+            transform: translateY(-6px);
+            box-shadow: 0 8px 25px rgba(139, 0, 0, 0.3);
+        }
+        .book-cover {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-dark);
+        }
+        .book-cover i {
+            font-size: 3.5rem;
+            opacity: 0.9;
+            color: var(--accent);
+        }
+        .book-info {
+            padding: 16px;
+            text-align: center;
+        }
+        .book-info h3 { 
+            font-size: 1.05rem; 
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .book-info p { 
+            font-size: 0.85rem; 
+            opacity: 0.9;
+        }
+        .book-category {
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-top: 6px;
+            display: block;
+        }
+
+        .btn-ver-todos {
+            display: block;
+            margin: 0 auto;
+            padding: 12px 32px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .btn-ver-todos:hover { background: var(--primary-dark); }
+
+        /* ===== PÁGINA LIVROS ===== */
+        .catalog-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .catalog-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .catalog-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 32px;
+            justify-content: center;
+        }
+        .filter-input, .filter-select {
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            min-width: 220px;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        /* ===== DETALHE LIVRO ===== */
+        .book-detail {
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .book-cover-large {
+            width: 260px;
+            height: 340px;
+            background: var(--primary-dark);
+            border-radius: var(--border-radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            box-shadow: var(--shadow);
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .book-cover-large i {
+            font-size: 4.5rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .book-cover-large h1 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            padding: 0 16px;
+            line-height: 1.3;
+        }
+
+        .book-info-large {
+            flex: 1;
+            min-width: 0;
+        }
+        .book-info-large h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .book-info-large .author {
+            font-size: 1.05rem;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        .category-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .info-card {
+            background: var(--info-bg);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .info-card h2 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-card p {
+            font-size: 0.95rem;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+        .detail-row i {
+            color: var(--primary);
+            margin-right: 8px;
+            width: 18px;
+        }
+        .detail-row > div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 16px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 768px) {
+            .book-detail {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .book-cover-large {
+                width: 220px;
+                height: 300px;
+            }
+            .book-cover-large h1 {
+                font-size: 1.3rem;
+            }
+            .book-info-large h1 {
+                font-size: 1.8rem;
+            }
+            .stats { gap: 20px; }
+            .stat-card { min-width: 120px; padding: 20px; }
+            .books-grid, .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .filters { flex-direction: column; align-items: center; }
+            .filter-input, .filter-select { width: 100%; max-width: 300px; }
+        }
+
+        @media (max-width: 580px) {
+            .header-container { padding: 0 12px; }
+            .menu-toggle { display: block; }
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                padding: 16px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                transform: translateY(-150%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .container { padding: 0 20px; }
+            .hero { padding: 100px 20px 60px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>Manuscrito</span>
+            </div>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#" data-page="inicio" class="active">Início</a></li>
+                    <li><a href="#" data-page="livros">Livros</a></li>
+                    <li><a href="#" data-page="sobre">Sobre Nós</a></li>
+                    <li><a href="#" data-page="contato">Contato</a></li>
+                    <li><a href="#" data-page="feedback">Feedback</a></li>
+                </ul>
+            </nav>
+            <div class="user-section">
+                <i class="fas fa-cog"></i>
+                <div>
+                    <div class="role">Bibliotecário</div>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <!-- PÁGINA INÍCIO -->
+            <div id="inicio" class="page active">
+                <section class="hero">
+                    <h1>Bem-vindo ao Acervo Digital</h1>
+                    <p>Encontre livros, artigos e materiais de estudo da nossa escola.</p>
+                    <div class="search-box">
+                        <input type="text" placeholder="Buscar por título, autor ou ISBN..." />
+                        <button><i class="fas fa-magnifying-glass"></i> Buscar</button>
+                    </div>
+                </section>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <i class="fas fa-book-open"></i>
+                        <h3>6+</h3>
+                        <p>Livros disponíveis</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-sync-alt"></i>
+                        <h3>Novo</h3>
+                        <p>Acervo atualizado</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-star"></i>
+                        <h3>100%</h3>
+                        <p>Digital e acessível</p>
+                    </div>
+                </div>
+
+                <section class="recent-books">
+                    <h2>Livros Recentes</h2>
+                    <div class="books-grid">
+                        <div class="book-card" onclick="showPage('livro-dom-casmurro')">
+                            <div class="book-cover"><i class="fas fa-book-open"></i></div>
+                            <div class="book-info">
+                                <h3>Dom Casmurro</h3>
+                                <p>Machado de Assis</p>
+                                <span class="book-category">Romance Clássico</span>
+                            </div>
+                        </div>
+                        <div class="book-card" onclick="showPage('livro-a-hora-da-estrela')">
+                            <div class="book-cover"><i class="fas fa-book-open"></i></div>
+                            <div class="book-info">
+                                <h3>A Hora da Estrela</h3>
+                                <p>Clarice Lispector</p>
+                                <span class="book-category">Romance Brasileiro</span>
+                            </div>
+                        </div>
+                        <div class="book-card" onclick="showPage('livro-alquimista')">
+                            <div class="book-cover"><i class="fas fa-book-open"></i></div>
+                            <div class="book-info">
+                                <h3>O Alquimista</h3>
+                                <p>Paulo Coelho</p>
+                                <span class="book-category">Ficção</span>
+                            </div>
+                        </div>
+                        <div class="book-card" onclick="showPage('livro-culpa-estrelas')">
+                            <div class="book-cover"><i class="fas fa-book-open"></i></div>
+                            <div class="book-info">
+                                <h3>A Culpa é das Estrelas</h3>
+                                <p>John Green</p>
+                                <span class="book-category">Ficção Jovem</span>
+                            </div>
+                        </div>
+                        <div class="book-card" onclick="showPage('livro-memórias-bras-cubas')">
+                            <div class="book-cover"><i class="fas fa-book-open"></i></div>
+                            <div class="book-info">
+                                <h3>Memórias Póstumas de Brás Cubas</h3>
+                                <p>Machado de Assis</p>
+                                <span class="book-category">Romance Clássico</span>
+                            </div>
+                        </div>
+                        <div class="book-card" onclick="showPage('livro-quincas-borba')">
+                            <div class="book-cover"><i class="fas fa-book-open"></i></div>
+                            <div class="book-info">
+                                <h3>Quincas Borba</h3>
+                                <p>Machado de Assis</p>
+                                <span class="book-category">Romance Clássico</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-ver-todos" onclick="showPage('livros')">Ver todos</button>
+                </section>
+            </div>
+
+            <!-- PÁGINA LIVROS -->
+            <div id="livros" class="page">
+                <div class="catalog-header">
+                    <h1>Catálogo de Livros</h1>
+                    <p>Explore nossa coleção completa de livros</p>
+                </div>
+
+                <div class="filters">
+                    <input type="text" class="filter-input" placeholder="Buscar por título, autor ou ISBN..." />
+                    <select class="filter-select">
+                        <option>Todas as categorias</option>
+                        <option>Romance</option>
+                        <option>Infanto Juvenil</option>
+                        <option>Ficção</option>
+                        <option>literatura</option>
+                        <option>Suspense</option>
+                        <option>Material Didático</option>
+                    </select>
+                </div>
+
+                <div class="catalog-grid">
+                    <div class="book-card" onclick="showPage('livro-dom-casmurro')">
+                        <div class="book-cover"><i class="fas fa-book-open"></i></div>
+                        <div class="book-info">
+                            <h3>Dom Casmurro</h3>
+                            <p>Machado de Assis</p>
+                            <span class="book-category">Romance</span>
+                        </div>
+                    </div>
+                    <div class="book-card" onclick="showPage('livro-a-hora-da-estrela')">
+                        <div class="book-cover"><i class="fas fa-book-open"></i></div>
+                        <div class="book-info">
+                            <h3>A Hora da Estrela</h3>
+                            <p>Clarice Lispector</p>
+                            <span class="book-category">literatura</span>
+                        </div>
+                    </div>
+                    <div class="book-card" onclick="showPage('livro-alquimista')">
+                        <div class="book-cover"><i class="fas fa-book-open"></i></div>
+                        <div class="book-info">
+                            <h3>O Alquimista</h3>
+                            <p>Paulo Coelho</p>
+                            <span class="book-category">Ficção</span>
+                        </div>
+                    </div>
+                    <div class="book-card" onclick="showPage('livro-culpa-estrelas')">
+                        <div class="book-cover"><i class="fas fa-book-open"></i></div>
+                        <div class="book-info">
+                            <h3>A Culpa é das Estrelas</h3>
+                            <p>John Green</p>
+                            <span class="book-category">Infanto Juvenil</span>
+                        </div>
+                    </div>
+                    <div class="book-card" onclick="showPage('livro-memórias-bras-cubas')">
+                        <div class="book-cover"><i class="fas fa-book-open"></i></div>
+                        <div class="book-info">
+                            <h3>Memórias Póstumas de Brás Cubas</h3>
+                            <p>Machado de Assis</p>
+                            <span class="book-category">literatura</span>
+                        </div>
+                    </div>
+                    <div class="book-card" onclick="showPage('livro-quincas-borba')">
+                        <div class="book-cover"><i class="fas fa-book-open"></i></div>
+                        <div class="book-info">
+                            <h3>Quincas Borba</h3>
+                            <p>Machado de Assis</p>
+                            <span class="book-category">literatura</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DETALHE DOS LIVROS -->
+            <div id="livro-dom-casmurro" class="page">
+                <div class="back-link" onclick="showPage('livros')">
+                    Voltar aos livros
+                </div>
+                <div class="book-detail">
+                    <div class="book-cover-large">
+                        <i class="fas fa-book-open"></i>
+                        <h1>Dom Casmurro</h1>
+                    </div>
+                    <div class="book-info-large">
+                        <h1>Dom Casmurro</h1>
+                        <p class="author">por Machado de Assis</p>
+                        <span class="category-tag">Romance Clássico</span>
+
+                        <div class="info-card">
+                            <h2>Descrição</h2>
+                            <p>Dom Casmurro é um romance escrito por Machado de Assis. A obra narra a história de Bentinho, um homem que suspeita ter sido traído pela mulher, Capitu, com seu melhor amigo, Escobar. A narrativa é feita em primeira pessoa e mostra a visão do protagonista sobre os acontecimentos.</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Detalhes da Publicação</h2>
+                            <div class="detail-row">
+                                <div><i class="fas fa-book"></i> Editora Globo</div>
+                                <div><i class="fas fa-calendar"></i> 1899</div>
+                            </div>
+                            <div class="detail-row">
+                                <div><i class="fas fa-hashtag"></i> 978-85-359-0277-1</div>
+                                <div><i class="fas fa-map-marker-alt"></i> Prateleira 1A, Seção 1</div>
+                            </div>
+                        </div>
+
+                        <div class="availability">
+                            <i class="fas fa-info-circle"></i> Livro disponível<br>
+                            <small>Para emprestar este livro, procure o bibliotecário na biblioteca da escola durante o horário de atendimento (Segunda a Sexta, 8h às 18h).</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="livro-a-hora-da-estrela" class="page">
+                <div class="back-link" onclick="showPage('livros')">
+                    Voltar aos livros
+                </div>
+                <div class="book-detail">
+                    <div class="book-cover-large">
+                        <i class="fas fa-book-open"></i>
+                        <h1>A Hora da Estrela</h1>
+                    </div>
+                    <div class="book-info-large">
+                        <h1>A Hora da Estrela</h1>
+                        <p class="author">por Clarice Lispector</p>
+                        <span class="category-tag">Romance Brasileiro</span>
+
+                        <div class="info-card">
+                            <h2>Descrição</h2>
+                            <p>A Hora da Estrela é o último romance de Clarice Lispector, publicado em 1977. Conta a história de Macabéa, uma jovem alagoana que migra para o Rio de Janeiro e vive uma vida de extrema pobreza. Narrado por um escritor fictício que se debate com a dificuldade de contar a história de uma pessoa tão simples.</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h2>Detalhes da Publicação</h2>
+                            <div class="detail-row">
+                                <div><i class="fas fa-book"></i> Editora Nova Fronteira</div>
+                                <div><i class="fas fa-calendar"></i> 1977</div>
+                            </div>
+                            <div class="detail-row">
+                                <div><i class="fas fa-hashtag"></i> 978-85-209-0123-4</div>
+                                <div><i class="fas fa-map-marker-alt"></i> Prateleira 2B, Seção 3</div>
+                            </div>
+                        </div>
+
+                        <div class="availability">
+                            <i class="fas fa-info-circle"></i> Livro disponível<br>
+                            <small>Para emprestar este livro, procure o bibliotecário na biblioteca da escola durante o horário de atendimento (Segunda a Sexta, 8h às 18h).</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PÁGINA SOBRE NÓS - 100% IGUAL À FOTO -->
+            <div id="sobre" class="page">
+                <!-- HERO: Fundo vermelho escuro -->
+                <section style="
+                    background: var(--primary);
+                    color: var(--white);
+                    padding: 80px 40px 60px;
+                    text-align: left;
+                ">
+                    <div class="container" style="max-width: 1000px;">
+                        <h1 style="
+                            font-size: 2.8rem;
+                            font-weight: 700;
+                            margin-bottom: 20px;
+                            line-height: 1.2;
+                        ">Sobre Nós</h1>
+                        <p style="
+                            font-size: 1.1rem;
+                            max-width: 700px;
+                            line-height: 1.7;
+                            opacity: 0.95;
+                        ">
+                            O Manuscrito é o acervo digital da nossa escola, criado para democratizar o acesso ao conhecimento e incentivar o hábito da leitura entre nossos estudantes.
+                        </p>
+                    </div>
+                </section>
+                <!-- MISSÃO: Com ícone e textos -->
+                <section style="
+                    padding: 60px 40px;
+                    background: var(--white);
+                ">
+                    <div class="container" style="max-width: 1000px; display: flex; align-items: flex-start; gap: 24px;">
+                        <!-- Ícone de alvo -->
+                        <div style="
+                            width: 56px;
+                            height: 56px;
+                            background: var(--primary);
+                            color: var(--white);
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 1.6rem;
+                            flex-shrink: 0;
+                            box-shadow: 0 4px 12px rgba(125, 12, 12, 0.3);
+                        ">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <!-- Textos da missão -->
+                        <div>
+                            <h2 style="
+                                font-size: 2rem;
+                                color: var(--text);
+                                margin-bottom: 16px;
+                                font-weight: 600;
+                            ">Nossa Missão</h2>
+                            <p style="
+                                font-size: 1.05rem;
+                                color: var(--text);
+                                line-height: 1.7;
+                                margin-bottom: 16px;
+                                max-width: 700px;
+                            ">
+                                Proporcionar acesso fácil e organizado ao conhecimento através de um acervo digital moderno, incentivando a leitura e apoiando o desenvolvimento acadêmico de todos os estudantes.
+                            </p>
+                            <p style="
+                                font-size: 1.05rem;
+                                color: var(--text);
+                                line-height: 1.7;
+                                max-width: 700px;
+                            ">
+                                Queremos ser uma ponte entre os estudantes e o vasto mundo da literatura, facilitando a descoberta de novos autores e obras que enriqueçam sua formação.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- PÁGINA CONTATO -->
+            <div id="contato" class="page">
+                <section style="background: var(--primary); color: var(--white); padding: 80px 40px; text-align: center;">
+                    <h1 style="font-size: 2.8rem; margin-bottom: 16px;">Entre em Contato</h1>
+                    <p style="max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Tem alguma dúvida ou sugestão? Estamos aqui para ajudar!</p>
+                </section>
+
+                <div style="display: flex; gap: 40px; max-width: 1000px; margin: 40px auto; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 280px; background: var(--info-bg); padding: 24px; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                        <h3 style="font-size: 1.3rem; color: var(--primary); margin-bottom: 16px;">Informações de Contato</h3>
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 0.95rem;">
+                            <i class="fas fa-envelope" style="color: var(--primary); font-size: 1.1rem;"></i>
+                            <span>biblioteca@escola.com</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 0.95rem;">
+                            <i class="fas fa-phone" style="color: var(--primary); font-size: 1.1rem;"></i>
+                            <span>(11) 1234-5678</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 0.95rem;">
+                            <i class="fas fa-map-marker-alt" style="color: var(--primary); font-size: 1.1rem;"></i>
+                            <span>Rua das Escolas, 123 - São Paulo, SP</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 0.95rem;">
+                            <i class="fas fa-clock" style="color: var(--primary); font-size: 1.1rem;"></i>
+                            <span>Segunda a Sexta: 8h às 18h</span>
+                        </div>
+                        <a href="#" style="display: inline-block; margin-top: 16px; padding: 12px 24px; background: var(--primary); color: var(--white); text-decoration: none; border-radius: 50px; font-weight: 600;">Visite Nossa Biblioteca</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PÁGINA FEEDBACK -->
+            <div id="feedback" class="page">
+                <section style="background: var(--primary); color: var(--white); padding: 80px 40px; text-align: center;">
+                    <h1 style="font-size: 2.8rem; margin-bottom: 16px;">Seu Feedback é Importante</h1>
+                    <p style="max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Ajude-nos a melhorar o acervo digital. Compartilhe sua experiência, sugestões e opiniões conosco!</p>
+                </section>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 40px 0;">
+                    <div style="background: var(--white); padding: 24px; border-radius: var(--border-radius); box-shadow: var(--shadow); border: 2px solid var(--primary); text-align: center;">
+                        <i class="fas fa-comment" style="font-size: 2rem; color: var(--primary); margin-bottom: 12px;"></i>
+                        <h3 style="font-size: 1.2rem; margin-bottom: 8px; color: var(--primary);">Sua Opinião Importa</h3>
+                        <p>Queremos ouvir o que você pensa sobre nosso acervo</p>
+                    </div>
+                    <div style="background: var(--white); padding: 24px; border-radius: var(--border-radius); box-shadow: var(--shadow); border: 2px solid var(--accent); text-align: center;">
+                        <i class="fas fa-lightbulb" style="font-size: 2rem; color: var(--accent); margin-bottom: 12px;"></i>
+                        <h3 style="font-size: 1.2rem; margin-bottom: 8px; color: var(--primary);">Sugestões</h3>
+                        <p>Compartilhe ideias para melhorar nossos serviços</p>
+                    </div>
+                    <div style="background: var(--white); padding: 24px; border-radius: var(--border-radius); box-shadow: var(--shadow); border: 2px solid #32CD32; text-align: center;">
+                        <i class="fas fa-check-circle" style="font-size: 2rem; color: #32CD32; margin-bottom: 12px;"></i>
+                        <h3 style="font-size: 1.2rem; margin-bottom: 8px; color: var(--primary);">Melhoria Contínua</h3>
+                        <p>Seu feedback nos ajuda a evoluir constantemente</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const page = document.getElementById(id);
+            if (page) page.classList.add('active');
+            window.scrollTo(0, 0);
+
+            document.querySelectorAll('nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.dataset.page === id || (id.includes('livro') && a.dataset.page === 'livros')) {
+                    a.classList.add('active');
+                }
+            });
+            closeMenu();
+        }
+
+        const menuToggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('nav');
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            const i = menuToggle.querySelector('i');
+            i.classList.toggle('fa-bars');
+            i.classList.toggle('fa-xmark');
+        });
+
+        function closeMenu() {
+            nav.classList.remove('active');
+            menuToggle.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
+        }
+
+        document.querySelectorAll('nav a').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                showPage(a.dataset.page);
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('inicio');
+        });
+    </script>
+</body>
+</html>

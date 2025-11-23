@@ -1,0 +1,37 @@
+<!DOCTYPE html> 
+<html lang="pt-BR"> 
+<head> 
+ <meta charset="utf-8" /> 
+ <meta name="viewport" content="width=device-width,initial-scale=1" />  <title>Biblioteca Escolar Orlando Signorelli — Campinas/SP</title> 
+ <link rel="stylesheet" href="style.css" /> 
+</head> 
+<body> 
+ <header> 
+ <h1>  Biblioteca Escolar Orlando Signorelli</h1> 
+ <p>Campinas / SP</p> 
+ </header> 
+ <main> 
+ <section id="acervo"> 
+ <h2>Acervo de Livros</h2>
+ <p>Os dados dos livros vêm de uma planilha do Google Sheets.</p>  <input type="text" id="filtro" placeholder="  Buscar por título, autor ou editora..." /> 
+ <table id="tabela-livros"> 
+ <thead> 
+ <tr> 
+ <th>Título</th> 
+ <th>Autor</th> 
+ <th>Editora</th> 
+ <th>Ano de Publicação</th> 
+ <th>Origem</th> 
+ <th>Autorização</th> 
+ </tr> 
+ </thead> 
+ <tbody id="corpo-tabela"></tbody> 
+ </table> 
+ </section> 
+ </main> 
+ <footer> 
+ <p>© 2025 Escola Estadual Orlando Signorelli — Biblioteca Escolar</p>  </footer> 
+ <!-- PapaParse (para ler CSV online, sem baixar nada) --> 
+ <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>  <script src="script.js"></script> 
+</body> 
+</html> 
